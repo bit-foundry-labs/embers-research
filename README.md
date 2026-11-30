@@ -17,10 +17,11 @@ This is a hypothesis, not a claim of novelty or measured advantage. The initial 
 - [Literature seed and review protocol](literature/READING-LIST.md)
 - [Temporal contract draft](specifications/TEMPORAL-CONTRACT.md)
 - [First experiment protocol](experiments/ER-001-linux-baseline.md)
+- [Initial harness usage and limitations](experiments/ER-001-RUNNING.md)
 - [Engineering and evidence standards](CONTRIBUTING.md)
 
 ## Status
-Foundations and protocol design; no experimental results yet. No hardware or operating system performance claims. The repository is Apache-2.0 licensed; third-party papers, models and ROMs retain their respective licenses and are not redistributed.
+Foundations, protocol design and initial CPU measurement instrument; no experimental results yet. No hardware or operating system performance claims. The repository is Apache-2.0 licensed; third-party papers, models and ROMs retain their respective licenses and are not redistributed.
 
 ## Roadmap
 ER-001: Establish a calibrated Linux periodic-workload baseline.
