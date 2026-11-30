@@ -30,3 +30,4 @@ Next search areas: reservation scheduling (CBS and multiprocessor EDF), real-tim
 ## Review batches
 - [Batch 1: CPU reservations and shared-resource interference](ER-001-EVIDENCE-01.md): targeted section review and experimental implications; accelerator abstracts screened only.
 - [Batch 2: Accelerator scheduling](ER-001-EVIDENCE-02.md): selected full-paper sections, capability distinctions and prior-art overlap.
+- [Batch 3: End-to-end timing and typed task graphs](ER-001-EVIDENCE-03.md): prior-art screening and selected recent formal-analysis sections.
