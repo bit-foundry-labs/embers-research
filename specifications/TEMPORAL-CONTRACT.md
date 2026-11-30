@@ -10,5 +10,9 @@ For the Linux reservation baseline, map C, D, T to SCHED_DEADLINE runtime, deadl
 ## Future heterogeneous extension
 Specify stages and dependencies in a directed acyclic graph, resource class, nonpreemptible sections, transfer costs, completion deadlines and optional degradation policy. Model unknown device execution bounds explicitly. Do not promise cross-resource deadline guarantees merely by adding a CPU reservation. Separate workload requirements from policy and measurement adapters.
 
+
+## Timing evidence and residual budget (future hypothesis)
+See [batch 3](../literature/ER-001-EVIDENCE-03.md). For a job with absolute application deadline d and current host time t, remaining budget is d - t, represented with checked signed arithmetic. For a typed DAG, a longest remaining dependency path based on modeled stage durations provides a lower bound on modeled remaining execution demand in elapsed time, assuming unlimited parallel execution of independent stages. Actual completion can additionally require queueing, resource serialization, nonpreemptible blocking, transfer, interference and policy overhead. A slack estimate subtracts a specified remaining-time model from the remaining budget; distinguish a heuristic estimate from a conservative proved bound. A positive estimate is not proof of feasibility. Unknown resource costs and capabilities remain unknown; no default zero. No claimed novel scheduling or assurance mechanism.
+
 ## Validation
 Reject invalid durations and checked-arithmetic overflow. Record missing, late, dropped and failed jobs separately. Keep contract serialization versioned and deterministic. Measure overhead before interpreting scheduling differences. Future Rust API and test vectors belong in a separate implementation PR.
