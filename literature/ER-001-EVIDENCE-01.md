@@ -1,0 +1,27 @@
+# ER-001: Evidence review, batch 1
+Date: 2026-11-30. Scope: targeted primary-source review of CPU reservations and interference; not a completed systematic review.
+
+## Search record
+Searches: "Abeni Buttazzo integrating multimedia applications hard real time systems constant bandwidth server 1998 pdf"; "MemGuard Yun memory bandwidth reservation system RTAS 2013 pdf"; "USENIX Caladan mitigating interference at microsecond timescales 2020"; "Linux kernel SCHED_DEADLINE documentation CBS runtime deadline period"; "USENIX XSched preemptive scheduling diverse XPUs OSDI 2025"; "USENIX Nixie consumer GPUs OSDI 2026 temporal multiplexing".
+Search engine discovery followed by university-hosted papers, USENIX records and official kernel documentation. Included directly relevant primary work and implementation documentation. Excluded secondary summaries from evidence. No exhaustive database search or screening count; no novelty inference. Reviewed selected sections of the first three papers and Linux documentation; accelerator references below screened at abstract level only.
+
+## CPU reservation
+Abeni and Buttazzo, RTSS 1998, [Integrating Multimedia Applications in Hard Real-Time Systems](https://www.cis.upenn.edu/~lee/01cis642/papers/AB98.pdf), abstract, sections 1–2 and conclusion. The paper proposes bandwidth servers to accommodate variable soft-real-time computation alongside hard-real-time activity with EDF; tardiness is a quality metric. Soft execution demand estimated by a mean is not a worst-case guarantee. Evidence includes simulation and HARTIK implementation; not evidence for modern multicore inference. Implication: temporal reservation and deadline accounting are prior art. Measure tardiness and missed jobs explicitly.
+
+[Linux 6.13 Deadline Task Scheduling](https://docs.kernel.org/6.13/scheduler/sched-deadline.html), sections 2 and 4. Linux combines CBS runtime accounting with EDF and admission control; depletion triggers throttling and replenishment. The scheduling guarantee depends on admissibility and the relevant task model. Implication: use actual admitted policy parameters and verify the policy rather than relying on a requested setting; log failure as a distinct condition. Application deadline, kernel scheduling deadline and physical CPU time are separate fields. Use documentation matching the actual test kernel when implementing.
+
+## Shared-resource interference
+Yun et al., RTAS 2013, [MemGuard](https://ittc.ku.edu/~heechul/papers/memguard-rtas13.pdf), abstract, introduction, reclaim algorithm discussion and conclusion. DRAM service capacity varies; MemGuard separates reserved and opportunistic bandwidth and uses prediction to reclaim unused reservations. The authors acknowledge prediction error can prevent delivery of a reservation, and discuss disabling reclaiming for hard real-time cases. SPEC CPU2006 results are platform-specific. Implication: distinguish fixed reservation from prediction-driven reclamation; isolate memory pressure on another physical core and do not assume a CPU reservation bounds memory stall time.
+
+Fried et al., OSDI 2020, [Caladan](https://www.usenix.org/system/files/osdi20-fried.pdf), sections 3–5.2 and 7. Its scheduler monitors latency and memory signals, constrains antagonist core allocation, and handles hyperthread contention using specialized scheduling infrastructure. The paper distinguishes cache capacity, DRAM bandwidth and sibling-thread contention; LLC misses omit some memory accesses. Evaluation concerns server latency-sensitive and best-effort applications, not consumer AI or emulator presentation. Implication: benchmark steady and bursty interference, record SMT topology and distinguish hardware counters from proxies. Adaptive response is not itself novel; do not claim to reproduce Caladan without its mechanism and environment.
+
+## Accelerator screening queue (abstracts only)
+- [XSched, OSDI 2025](https://www.usenix.org/conference/osdi25/presentation/shen-weihang): unified preemptible queue interfaces and policies for varied accelerators. Next read: full mechanism, preemption levels, policy semantics, evaluation and artifact constraints.
+- [Nixie, OSDI 2026](https://www.usenix.org/conference/osdi26/presentation/xu-yechen): consumer GPU memory and launch coordination with responsiveness-oriented scheduling. Next read: working-set assumptions, workload and baselines, memory movement, scheduler limitations.
+
+## Research decisions proposed (our inference, not paper findings)
+1. Baseline must compare default scheduling with admitted CPU reservation, then fixed and bursty shared-resource pressure; retain idle condition.
+2. Use both a register-heavy and a memory-sensitive foreground workload, with fixed work calibrated separately before evaluation. Compare each workload with itself under identical offered work.
+3. CPU affinity and SMT placement are experimental factors; measure actual placement, clock overhead, stressor work completed and available counters. Unavailable counters remain unknown, not zero.
+4. Do not start GPU/NPU policy implementation or claim cross-resource novelty before the CPU pilot and full-paper accelerator review.
+5. Adaptive interference control is a candidate experiment, not a proposed novel algorithm yet. Future policy comparisons must include strong applicable baselines, account for measurement/control overhead and preserve a prespecified background-throughput constraint.
