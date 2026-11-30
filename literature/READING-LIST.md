@@ -25,3 +25,7 @@ Search ACM DL, IEEE Xplore, USENIX proceedings, ECRTS, RTSS, EuroSys, SOSP, OSDI
 For each paper record: bibliographic metadata, problem, assumptions, mechanism, resource model, workload/hardware, baselines, metrics, results with source location, reproducibility artifacts, limitations, and implications for our hypotheses. Separate source claims from our interpretation. Record contradictory findings. Do not infer novelty from an incomplete search. No PDFs committed unless redistribution is authorized.
 
 Next search areas: reservation scheduling (CBS and multiprocessor EDF), real-time shared cache and DRAM interference, mixed-criticality systems, GPU scheduling and heterogeneous resource reservations, tail latency and reproducibility, energy and thermal constraints.
+
+
+## Review batches
+- [Batch 1: CPU reservations and shared-resource interference](ER-001-EVIDENCE-01.md): targeted section review and experimental implications; accelerator abstracts screened only.
