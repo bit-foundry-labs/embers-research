@@ -11,6 +11,14 @@ Status: seed bibliography, not a systematic review or assertion of novelty. Publ
 | Fan et al., [GPREEMPT: GPU Preemptive Scheduling Made General and Efficient](https://www.usenix.org/conference/atc25/presentation/fan), ATC 2025 | GPU preemption mechanisms | How does the proposed approach compare in scope and cost to hardware-dependent preemption? |
 | [XSched: Preemptive Scheduling for Diverse XPUs](https://www.usenix.org/conference/osdi25/presentation/shen-weihang), OSDI 2025 | Cross-accelerator scheduling and priority/fairness | What coordination is already available across different accelerator types, and what remains untested for interactive deadlines? |
 
+| Abeni and Buttazzo, [Integrating Multimedia Applications in Hard Real-Time Systems](https://doi.org/10.1109/REAL.1998.739726), RTSS 1998 | Constant Bandwidth Server foundations | How do reservation semantics isolate soft real-time demand, and which assumptions are needed? |
+| Yun et al., [MemGuard: Memory Bandwidth Reservation System for Efficient Performance Isolation in Multi-core Platforms](https://ittc.ku.edu/~heechul/papers/memguard-rtas13.pdf), RTAS 2013 | Memory bandwidth isolation | Can a CPU reservation alone control shared-memory interference? Which counters and hardware assumptions matter? |
+| Xu et al., [Nixie: Efficient, Transparent Temporal Multiplexing for Consumer GPUs](https://www.usenix.org/conference/osdi26/presentation/xu-yechen), OSDI 2026 | Consumer GPU temporal sharing | How do working-set pressure and GPU memory multiplexing influence interactive deadline predictability? |
+
+## Foundation audit (2026-11-30)
+Checked publication titles/venues and Linux documentation against publisher or university records. The three additional entries address reservation foundations, shared DRAM interference, and consumer GPU multiplexing. These are reading priorities, not full-paper assessments. Distinguish CPU time isolation from cache/DRAM and device queue isolation; a reservation alone is not an end-to-end latency guarantee. Compare mechanisms within their actual hardware and workload assumptions. No novelty claim or numerical result is inferred from abstracts.
+
+
 ## Review method
 Search ACM DL, IEEE Xplore, USENIX proceedings, ECRTS, RTSS, EuroSys, SOSP, OSDI, ASPLOS and relevant journals. Include foundational work and current publications; document query, database, date, inclusion/exclusion rationale and citation chasing. Use arXiv as a discovery source; distinguish preprints from peer-reviewed papers.
 
